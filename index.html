@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Va tutto bene amoremio</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#eef7f6;
+    color:#1f3a3d;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    text-align:center;
+    padding:30px;
+    max-width:420px;
+}
+
+h1{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+p{
+    line-height:1.6;
+    color:#496568;
+}
+
+button{
+    margin-top:20px;
+    padding:16px 36px;
+    font-size:1.1rem;
+    border:none;
+    border-radius:999px;
+    background:#5ca8a3;
+    color:white;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    background:#4b9590;
+}
+
+#breathing{
+    display:none;
+    margin-top:30px;
+}
+
+.circle{
+    width:150px;
+    height:150px;
+    margin:auto;
+    border-radius:50%;
+    background:#7ecdc8;
+    transform:scale(1);
+    transition:transform linear;
+}
+
+.phase{
+    margin-top:20px;
+    font-size:1.6rem;
+    font-weight:bold;
+}
+
+.counter{
+    font-size:2.5rem;
+    margin-top:8px;
+}
+
+.small{
+    margin-top:30px;
+    font-size:.85rem;
+    color:#6b7f81;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div id="welcome">
+        <h1>Va tutto bene.</h1>
+        <p>Sei al sicuro. Facciamo un respiro alla volta.</p>
+
+        <button onclick="startBreathing()">Respira</button>
+    </div>
+
+    <div id="breathing">
+        <div class="circle" id="circle"></div>
+
+        <div class="phase" id="phase">Preparati</div>
+        <div class="counter" id="counter">3</div>
+
+        <button onclick="restart()">Ricomincia</button>
+    </div>
+
+    <div class="small">
+        Questo sito offre un esercizio di respirazione e non sostituisce l'aiuto di un professionista. Se temi di essere in un'emergenza o i sintomi sono insoliti o molto intensi, cerca assistenza immediata.
+    </div>
+
+</div>
+
+<script>
+const phaseEl=document.getElementById("phase");
+const counterEl=document.getElementById("counter");
+const circle=document.getElementById("circle");
+
+let running=false;
+
+async function countdown(seconds){
+    for(let i=seconds;i>0;i--){
+        counterEl.textContent=i;
+        await wait(1000);
+    }
+}
+
+function wait(ms){
+    return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+async function cycle(){
+    while(running){
+
+        phaseEl.textContent="Inspira";
+        circle.style.transitionDuration="4s";
+        circle.style.transform="scale(1.35)";
+        await countdown(4);
+        if(!running) break;
+
+        phaseEl.textContent="Trattieni";
+        circle.style.transitionDuration="4s";
+        circle.style.transform="scale(1.35)";
+        await countdown(4);
+        if(!running) break;
+
+        phaseEl.textContent="Espira";
+        circle.style.transitionDuration="6s";
+        circle.style.transform="scale(1)";
+        await countdown(6);
+    }
+}
+
+async function startBreathing(){
+
+    if(running) return;
+
+    document.getElementById("welcome").style.display="none";
+    document.getElementById("breathing").style.display="block";
+
+    running=true;
+
+    phaseEl.textContent="Preparati";
+    await countdown(3);
+
+    if(running) cycle();
+}
+
+function restart(){
+    running=false;
+
+    setTimeout(()=>{
+        running=true;
+        cycle();
+    },200);
+}
+</script>
+
+</body>
+</html>
